@@ -1,4 +1,4 @@
-FROM python:3.12-slim
+FROM debian:trixie-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -12,6 +12,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     fonts-liberation \
     gir1.2-pango-1.0 \
     poppler-utils \
+    python3 \
     python3-bs4 \
     python3-cairo \
     python3-gi \
@@ -21,12 +22,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     python3-requests \
     && rm -rf /var/lib/apt/lists/*
 
-ENV PYTHONPATH="/usr/lib/python3/dist-packages"
-
 WORKDIR /app
 COPY . /app
 
 EXPOSE 7860
 
 CMD ["python3", "app.py"]
-
