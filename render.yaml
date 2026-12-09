@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: kindle-ao3-translator
+    runtime: docker
+    plan: free
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: GEMINI_API_KEY
+        sync: false
+

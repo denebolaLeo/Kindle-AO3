@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Archive of Our Own &rarr; Kindle &amp; PDF Translator (PT-BR)</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header id="header" class="ao3-header">
+    <div class="header-top">
+      <h1 class="heading">
+        <a href="/" class="brand-link">
+          <span class="ao3-mark" aria-hidden="true">AO3</span>
+          <span class="brand-title">Archive of Our Own</span>
+          <sup class="beta-sup">PT-BR</sup>
+        </a>
+      </h1>
+      <div class="header-controls">
+        <span class="tagline">Tradutor para Kindle &amp; PDF</span>
+        <button type="button" id="theme-toggle" class="ao3-btn ao3-btn-small" title="Alternar entre tema clássico claro e Reversi (escuro)">
+          Tema: Clássico
+        </button>
+      </div>
+    </div>
+
+    <nav class="primary-nav" aria-label="Modo de entrada">
+      <ul class="nav-list" role="tablist">
+        <li>
+          <button type="button" class="tab-btn active" data-tab="ao3" role="tab" aria-selected="true">
+            Colar Link do AO3
+          </button>
+        </li>
+        <li>
+          <button type="button" class="tab-btn" data-tab="upload" role="tab" aria-selected="false">
+            Enviar Arquivo (EPUB / PDF / HTML)
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="ao3-main">
+    <div class="notice-banner">
+      <strong>Como funciona:</strong> informe o link de uma fanfic do AO3 ou envie um arquivo
+      <code>.epub</code>, <code>.pdf</code> ou <code>.html</code>. Traduzimos todos os capítulos para
+      Português mantendo formatação, itálicos, notas e sumário — pronto para baixar em
+      <strong>EPUB</strong> ou <strong>PDF</strong>.
+    </div>
+
+    <section class="ao3-work-form">
+      <!-- TAB 1: AO3 LINK -->
+      <div id="tab-ao3" class="tab-panel active">
+        <fieldset class="ao3-fieldset">
+          <legend>Obra do Archive of Our Own</legend>
+          <label class="field-label" for="ao3-url">Link (URL) ou ID da Fanfic</label>
+          <div class="url-row">
+            <input
+              type="url"
+              id="ao3-url"
+              class="text-input"
+              placeholder="https://archiveofourown.org/works/12345678"
+              autocomplete="off"
+            />
+            <button type="button" id="btn-preview" class="ao3-btn">
+              Buscar Prévia
+            </button>
+          </div>
+          <p class="hint">
+            Aceita links completos, capítulos individuais ou apenas o ID numérico da obra.
+          </p>
+
+          <!-- AO3 official dl.work.meta.group style preview -->
+          <div id="ao3-preview-box" class="ao3-preview-wrapper hidden">
+            <dl class="work-meta-group">
+              <dt>Fandom:</dt>
+              <dd id="preview-fandoms" class="tags-dd"></dd>
+              <dt>Idioma:</dt>
+              <dd id="preview-lang"></dd>
+              <dt>Estatísticas:</dt>
+              <dd>
+                Capítulos: <span id="preview-chapters"></span> &bull;
+                Palavras: <span id="preview-words"></span>
+              </dd>
+            </dl>
+            <div class="preface-group">
+              <h2 id="preview-title" class="work-title"></h2>
+              <h3 class="work-byline">por <span id="preview-author"></span></h3>
+              <div class="summary-module">
+                <h4 class="meta-heading">Resumo:</h4>
+                <blockquote id="preview-summary" class="userstuff"></blockquote>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <!-- TAB 2: FILE UPLOAD -->
+      <div id="tab-upload" class="tab-panel">
+        <fieldset class="ao3-fieldset">
+          <legend>Enviar Arquivo do Computador ou Celular</legend>
+          <div id="drop-zone" class="drop-zone">
+            <input type="file" id="file-input" accept=".epub,.pdf,.html,.htm" hidden />
+            <p class="drop-title">
+              Arraste seu arquivo <strong>.epub</strong>, <strong>.pdf</strong> ou <strong>.html</strong> aqui
+            </p>
+            <p class="drop-sub">
+              ou clique para selecionar (compatível com o arquivo de <em>Download &rarr; HTML</em> do AO3)
+            </p>
+            <div id="selected-file-pill" class="selected-file hidden"></div>
+          </div>
+        </fieldset>
+      </div>
+
+      <!-- SHARED TRANSLATION & OUTPUT OPTIONS -->
+      <fieldset class="ao3-fieldset">
+        <legend>Configurações de Tradução e Arquivo Final</legend>
+        <div class="settings-grid four-cols">
+          <div class="field-group">
+            <label class="field-label" for="output-format">Formato para Baixar</label>
+            <select id="output-format" class="select-input">
+              <option value="epub" selected>EPUB (.epub) — Kindle / E-reader</option>
+              <option value="pdf">PDF (.pdf) — Leitura / Impressão</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="engine-select">Motor de Tradução</label>
+            <select id="engine-select" class="select-input">
+              <option value="google" selected>Google Translate (Gratuito)</option>
+              <option value="gemini">Google Gemini AI (Literário)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="source-lang">Idioma Original</label>
+            <select id="source-lang" class="select-input">
+              <option value="auto" selected>Detectar Automaticamente</option>
+              <option value="en">Inglês (English)</option>
+              <option value="es">Espanhol (Español)</option>
+              <option value="fr">Francês (Français)</option>
+              <option value="de">Alemão (Deutsch)</option>
+              <option value="it">Italiano (Italiano)</option>
+              <option value="ja">Japonês (日本語)</option>
+              <option value="ko">Coreano (한국어)</option>
+              <option value="zh-CN">Chinês (中文)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="target-lang">Traduzir Para</label>
+            <select id="target-lang" class="select-input">
+              <option value="pt-BR" selected>Português (Brasil)</option>
+              <option value="es">Espanhol (Español)</option>
+              <option value="en">Inglês (English)</option>
+              <option value="fr">Francês (Français)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="api-key-panel" class="api-panel hidden">
+          <div class="settings-grid two-cols">
+            <div class="field-group">
+              <label class="field-label" for="api-key-input">Chave de API (Google Gemini)</label>
+              <input
+                type="password"
+                id="api-key-input"
+                class="text-input"
+                placeholder="Cole sua chave Gemini (opcional se já configurada no servidor)..."
+                autocomplete="off"
+              />
+              <p class="hint" id="api-key-hint">Salva apenas localmente no seu navegador.</p>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="model-input">Modelo Gemini (Opcional)</label>
+              <input
+                type="text"
+                id="model-input"
+                class="text-input"
+                placeholder="gemini-2.5-flash"
+              />
+              <p class="hint">Deixe vazio para usar o modelo padrão (gemini-2.5-flash).</p>
+            </div>
+          </div>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="bilingual-check" />
+          <span>
+            <strong>Modo Bilíngue:</strong> manter o parágrafo original acima do parágrafo traduzido
+          </span>
+        </label>
+      </fieldset>
+
+      <div id="error-banner" class="ao3-error hidden"></div>
+
+      <div class="submit-actions">
+        <button type="button" id="btn-start" class="ao3-btn ao3-btn-primary ao3-btn-submit">
+          Traduzir e Gerar Arquivo
+        </button>
+      </div>
+    </section>
+
+    <!-- PROGRESS & DOWNLOAD BOX -->
+    <section id="progress-card" class="ao3-fieldset progress-card hidden">
+      <div class="progress-top">
+        <div>
+          <span id="job-status-badge" class="status-badge running">Traduzindo</span>
+          <h2 id="job-title" class="work-title">Preparando tradução...</h2>
+          <p id="job-author" class="work-byline"></p>
+        </div>
+        <div class="progress-pct" id="progress-pct">0%</div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+      </div>
+
+      <div class="progress-meta">
+        <span id="progress-step">Iniciando...</span>
+        <span id="elapsed-time">00:00</span>
+      </div>
+
+      <div id="download-box" class="download-box hidden">
+        <div class="download-actions">
+          <a id="btn-download-primary" href="#" class="ao3-btn ao3-btn-primary ao3-btn-download">
+            Baixar Traduzido
+          </a>
+          <a id="btn-download-secondary" href="#" class="ao3-btn ao3-btn-download-alt">
+            Também baixar outro formato
+          </a>
+        </div>
+        <p class="kindle-tip">
+          <strong>Para ler no Kindle:</strong> envie o arquivo <code>.epub</code> em
+          <a href="https://www.amazon.com.br/sendtokindle" target="_blank" rel="noopener noreferrer">
+            amazon.com.br/sendtokindle
+          </a>
+          ou copie para a pasta <code>documents</code> via cabo USB.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer" class="ao3-footer">
+    <p>Kindle-AO3 Translator &bull; Interface inspirada no Archive of Our Own (AO3)</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
